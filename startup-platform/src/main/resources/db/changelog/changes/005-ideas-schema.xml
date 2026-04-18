@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="010-create-ideas-table" author="diploma">
+        <createTable tableName="ideas">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="title" type="VARCHAR(200)"><constraints nullable="false"/></column>
+            <column name="description" type="TEXT"><constraints nullable="false"/></column>
+            <column name="problem_statement" type="TEXT"/>
+            <column name="proposed_solution" type="TEXT"/>
+            <column name="target_market" type="VARCHAR(500)"/>
+            <column name="industry" type="VARCHAR(50)"/>
+            <column name="type" type="VARCHAR(30)" defaultValue="PUBLIC"><constraints nullable="false"/></column>
+            <column name="status" type="VARCHAR(20)" defaultValue="OPEN"><constraints nullable="false"/></column>
+            <column name="is_anonymous" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="like_count" type="BIGINT" defaultValueNumeric="0"/>
+            <column name="view_count" type="BIGINT" defaultValueNumeric="0"/>
+            <column name="bookmark_count" type="BIGINT" defaultValueNumeric="0"/>
+            <column name="skills_needed" type="VARCHAR(500)"/>
+            <column name="author_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="ideas" baseColumnNames="author_id"
+                                 constraintName="fk_idea_author"
+                                 referencedTableName="users" referencedColumnNames="id"/>
+
+        <createIndex tableName="ideas" indexName="idx_idea_author"><column name="author_id"/></createIndex>
+        <createIndex tableName="ideas" indexName="idx_idea_industry"><column name="industry"/></createIndex>
+    </changeSet>
+
+    <changeSet id="011-create-idea-tags-table" author="diploma">
+        <createTable tableName="idea_tags">
+            <column name="idea_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="tag" type="VARCHAR(50)"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="idea_tags" baseColumnNames="idea_id"
+                                 constraintName="fk_idea_tags_idea"
+                                 referencedTableName="ideas" referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>

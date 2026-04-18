@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: startup-platform
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/startup_platform
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Tashkent
+          lob:
+            non_contextual_creation: true
+    show-sql: false
+    open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your-email@gmail.com
+    password: your-app-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Custom application properties
+app:
+  jwt:
+    secret: bXlTZWNyZXRLZXlGb3JTdGFydHVwUGxhdGZvcm1EaXBsb21Qcm9qZWN0MjAyNQ==
+    access-token-expiration-ms: 3600000
+    refresh-token-expiration-ms: 604800000
+    issuer: startup-platform
+
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:5173
+      - http://localhost:8080
+
+  file-storage:
+    base-path: ./uploads
+    allowed-image-types: image/jpeg,image/png,image/webp
+    allowed-document-types: application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    disable-swagger-default-url: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.diploma.startupplatform: DEBUG
+    org.springframework.security: INFO
+    liquibase: INFO

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="004-create-sprints-table" author="diploma">
+        <createTable tableName="sprints">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="name" type="VARCHAR(150)"><constraints nullable="false"/></column>
+            <column name="goal" type="TEXT"/>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="is_completed" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="startup_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="sprints" baseColumnNames="startup_id"
+                                 constraintName="fk_sprint_startup"
+                                 referencedTableName="startups" referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="005-create-milestones-table" author="diploma">
+        <createTable tableName="milestones">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="title" type="VARCHAR(200)"><constraints nullable="false"/></column>
+            <column name="description" type="TEXT"/>
+            <column name="target_date" type="DATE"/>
+            <column name="achieved_date" type="DATE"/>
+            <column name="is_achieved" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="progress_percentage" type="INT" defaultValueNumeric="0"/>
+            <column name="startup_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="milestones" baseColumnNames="startup_id"
+                                 constraintName="fk_milestone_startup"
+                                 referencedTableName="startups" referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="006-create-tasks-table" author="diploma">
+        <createTable tableName="tasks">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="title" type="VARCHAR(200)"><constraints nullable="false"/></column>
+            <column name="description" type="TEXT"/>
+            <column name="status" type="VARCHAR(20)" defaultValue="TODO"><constraints nullable="false"/></column>
+            <column name="priority" type="VARCHAR(20)" defaultValue="MEDIUM"><constraints nullable="false"/></column>
+            <column name="due_date" type="TIMESTAMP"/>
+            <column name="completed_at" type="TIMESTAMP"/>
+            <column name="estimated_hours" type="INT"/>
+            <column name="actual_hours" type="INT"/>
+            <column name="position_order" type="INT" defaultValueNumeric="0"/>
+            <column name="startup_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="assignee_id" type="UUID"/>
+            <column name="reporter_id" type="UUID"/>
+            <column name="sprint_id" type="UUID"/>
+            <column name="milestone_id" type="UUID"/>
+            <column name="parent_task_id" type="UUID"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="tasks" baseColumnNames="startup_id"
+                                 constraintName="fk_task_startup"
+                                 referencedTableName="startups" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="tasks" baseColumnNames="assignee_id"
+                                 constraintName="fk_task_assignee"
+                                 referencedTableName="users" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="tasks" baseColumnNames="reporter_id"
+                                 constraintName="fk_task_reporter"
+                                 referencedTableName="users" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="tasks" baseColumnNames="sprint_id"
+                                 constraintName="fk_task_sprint"
+                                 referencedTableName="sprints" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="tasks" baseColumnNames="milestone_id"
+                                 constraintName="fk_task_milestone"
+                                 referencedTableName="milestones" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="tasks" baseColumnNames="parent_task_id"
+                                 constraintName="fk_task_parent"
+                                 referencedTableName="tasks" referencedColumnNames="id"/>
+
+        <createIndex tableName="tasks" indexName="idx_task_startup"><column name="startup_id"/></createIndex>
+        <createIndex tableName="tasks" indexName="idx_task_assignee"><column name="assignee_id"/></createIndex>
+        <createIndex tableName="tasks" indexName="idx_task_status"><column name="status"/></createIndex>
+    </changeSet>
+
+    <changeSet id="007-create-task-tags-table" author="diploma">
+        <createTable tableName="task_tags">
+            <column name="task_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="tag" type="VARCHAR(50)"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="task_tags" baseColumnNames="task_id"
+                                 constraintName="fk_task_tags_task"
+                                 referencedTableName="tasks" referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>

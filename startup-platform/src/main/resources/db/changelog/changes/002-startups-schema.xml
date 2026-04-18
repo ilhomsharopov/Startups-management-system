@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="002-create-startups-table" author="diploma">
+        <createTable tableName="startups">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="name" type="VARCHAR(150)"><constraints nullable="false"/></column>
+            <column name="slug" type="VARCHAR(200)"><constraints nullable="false" unique="true"/></column>
+            <column name="tagline" type="VARCHAR(300)"/>
+            <column name="description" type="TEXT"/>
+            <column name="logo_url" type="VARCHAR(500)"/>
+            <column name="cover_image_url" type="VARCHAR(500)"/>
+            <column name="website_url" type="VARCHAR(255)"/>
+            <column name="industry" type="VARCHAR(50)"/>
+            <column name="stage" type="VARCHAR(30)" defaultValue="IDEA"><constraints nullable="false"/></column>
+            <column name="status" type="VARCHAR(30)" defaultValue="IN_PROGRESS"><constraints nullable="false"/></column>
+            <column name="visibility" type="VARCHAR(20)" defaultValue="PUBLIC"><constraints nullable="false"/></column>
+            <column name="location" type="VARCHAR(100)"/>
+            <column name="founded_year" type="INT"/>
+            <column name="team_size" type="INT" defaultValueNumeric="1"/>
+            <column name="monthly_revenue" type="DECIMAL(15,2)"/>
+            <column name="monthly_active_users" type="INT"/>
+            <column name="total_funding_raised" type="DECIMAL(15,2)" defaultValueNumeric="0"/>
+            <column name="view_count" type="BIGINT" defaultValueNumeric="0"/>
+            <column name="health_score" type="INT" defaultValueNumeric="0"/>
+            <column name="progress_percentage" type="INT" defaultValueNumeric="0"/>
+            <column name="it_park_resident" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="inn_number" type="VARCHAR(20)"/>
+            <column name="founder_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="pitch_deck_url" type="VARCHAR(500)"/>
+            <column name="verified" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="featured" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="startups"
+                                 baseColumnNames="founder_id"
+                                 constraintName="fk_startup_founder"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"/>
+
+        <createIndex tableName="startups" indexName="idx_startup_slug" unique="true">
+            <column name="slug"/>
+        </createIndex>
+        <createIndex tableName="startups" indexName="idx_startup_founder">
+            <column name="founder_id"/>
+        </createIndex>
+        <createIndex tableName="startups" indexName="idx_startup_industry">
+            <column name="industry"/>
+        </createIndex>
+        <createIndex tableName="startups" indexName="idx_startup_stage">
+            <column name="stage"/>
+        </createIndex>
+        <createIndex tableName="startups" indexName="idx_startup_status">
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="003-create-startup-tags-table" author="diploma">
+        <createTable tableName="startup_tags">
+            <column name="startup_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="tag" type="VARCHAR(50)"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="startup_tags"
+                                 baseColumnNames="startup_id"
+                                 constraintName="fk_startup_tags_startup"
+                                 referencedTableName="startups"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>

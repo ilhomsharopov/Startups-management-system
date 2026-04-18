@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="012-create-funding-rounds-table" author="diploma">
+        <createTable tableName="funding_rounds">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="startup_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="round_type" type="VARCHAR(30)"><constraints nullable="false"/></column>
+            <column name="target_amount" type="DECIMAL(15,2)"><constraints nullable="false"/></column>
+            <column name="raised_amount" type="DECIMAL(15,2)" defaultValueNumeric="0"/>
+            <column name="valuation" type="DECIMAL(15,2)"/>
+            <column name="equity_offered" type="DECIMAL(5,2)"/>
+            <column name="currency" type="VARCHAR(10)" defaultValue="USD"/>
+            <column name="description" type="TEXT"/>
+            <column name="use_of_funds" type="TEXT"/>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+            <column name="status" type="VARCHAR(20)" defaultValue="OPEN"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="funding_rounds" baseColumnNames="startup_id"
+                                 constraintName="fk_funding_startup"
+                                 referencedTableName="startups" referencedColumnNames="id"/>
+
+        <createIndex tableName="funding_rounds" indexName="idx_funding_startup"><column name="startup_id"/></createIndex>
+    </changeSet>
+
+    <changeSet id="013-create-investment-offers-table" author="diploma">
+        <createTable tableName="investment_offers">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="funding_round_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="investor_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="amount" type="DECIMAL(15,2)"><constraints nullable="false"/></column>
+            <column name="equity_requested" type="DECIMAL(5,2)"/>
+            <column name="proposed_valuation" type="DECIMAL(15,2)"/>
+            <column name="message" type="TEXT"/>
+            <column name="status" type="VARCHAR(20)" defaultValue="PENDING"><constraints nullable="false"/></column>
+            <column name="response_message" type="TEXT"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="investment_offers" baseColumnNames="funding_round_id"
+                                 constraintName="fk_offer_round"
+                                 referencedTableName="funding_rounds" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="investment_offers" baseColumnNames="investor_id"
+                                 constraintName="fk_offer_investor"
+                                 referencedTableName="users" referencedColumnNames="id"/>
+
+        <createIndex tableName="investment_offers" indexName="idx_offer_round"><column name="funding_round_id"/></createIndex>
+        <createIndex tableName="investment_offers" indexName="idx_offer_investor"><column name="investor_id"/></createIndex>
+    </changeSet>
+
+</databaseChangeLog>

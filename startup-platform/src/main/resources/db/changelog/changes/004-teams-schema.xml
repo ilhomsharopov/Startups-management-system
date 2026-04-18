@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="008-create-team-members-table" author="diploma">
+        <createTable tableName="team_members">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="startup_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="user_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="role_in_team" type="VARCHAR(100)"><constraints nullable="false"/></column>
+            <column name="equity_percentage" type="DECIMAL(5,2)"/>
+            <column name="is_founder" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true"><constraints nullable="false"/></column>
+            <column name="can_manage_tasks" type="BOOLEAN" defaultValueBoolean="true"><constraints nullable="false"/></column>
+            <column name="can_manage_team" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="can_manage_finances" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="team_members" baseColumnNames="startup_id"
+                                 constraintName="fk_team_member_startup"
+                                 referencedTableName="startups" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_members" baseColumnNames="user_id"
+                                 constraintName="fk_team_member_user"
+                                 referencedTableName="users" referencedColumnNames="id"/>
+
+        <addUniqueConstraint tableName="team_members"
+                             columnNames="user_id, startup_id"
+                             constraintName="uq_team_member_user_startup"/>
+
+        <createIndex tableName="team_members" indexName="idx_team_member_startup"><column name="startup_id"/></createIndex>
+        <createIndex tableName="team_members" indexName="idx_team_member_user"><column name="user_id"/></createIndex>
+    </changeSet>
+
+    <changeSet id="009-create-team-invitations-table" author="diploma">
+        <createTable tableName="team_invitations">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="startup_id" type="UUID"><constraints nullable="false"/></column>
+            <column name="invited_by_id" type="UUID"/>
+            <column name="email" type="VARCHAR(100)"><constraints nullable="false"/></column>
+            <column name="proposed_role" type="VARCHAR(100)"><constraints nullable="false"/></column>
+            <column name="message" type="VARCHAR(500)"/>
+            <column name="token" type="VARCHAR(100)"><constraints nullable="false" unique="true"/></column>
+            <column name="status" type="VARCHAR(20)" defaultValue="PENDING"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="team_invitations" baseColumnNames="startup_id"
+                                 constraintName="fk_invitation_startup"
+                                 referencedTableName="startups" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_invitations" baseColumnNames="invited_by_id"
+                                 constraintName="fk_invitation_invited_by"
+                                 referencedTableName="users" referencedColumnNames="id"/>
+
+        <createIndex tableName="team_invitations" indexName="idx_invitation_email"><column name="email"/></createIndex>
+        <createIndex tableName="team_invitations" indexName="idx_invitation_startup"><column name="startup_id"/></createIndex>
+        <createIndex tableName="team_invitations" indexName="idx_invitation_token" unique="true"><column name="token"/></createIndex>
+    </changeSet>
+
+</databaseChangeLog>

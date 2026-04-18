@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="015-create-business-canvases-table" author="diploma">
+        <createTable tableName="business_canvases">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="startup_id" type="UUID"><constraints nullable="false" unique="true"/></column>
+            <column name="key_partners" type="TEXT"/>
+            <column name="key_activities" type="TEXT"/>
+            <column name="key_resources" type="TEXT"/>
+            <column name="value_propositions" type="TEXT"/>
+            <column name="customer_relationships" type="TEXT"/>
+            <column name="channels" type="TEXT"/>
+            <column name="customer_segments" type="TEXT"/>
+            <column name="cost_structure" type="TEXT"/>
+            <column name="revenue_streams" type="TEXT"/>
+            <column name="version_number" type="INT" defaultValueNumeric="1"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="business_canvases" baseColumnNames="startup_id"
+                                 constraintName="fk_canvas_startup"
+                                 referencedTableName="startups" referencedColumnNames="id"/>
+
+        <createIndex tableName="business_canvases" indexName="idx_canvas_startup" unique="true">
+            <column name="startup_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

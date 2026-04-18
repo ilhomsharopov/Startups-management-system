@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <!--
+        Demo seed ma'lumotlari.
+        Barcha parollar: admin123
+        BCrypt hash: $2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy
+    -->
+
+    <!-- ============ ADMIN USER ============ -->
+    <changeSet id="016-insert-admin-user" author="diploma" dbms="postgresql">
+        <sql>
+            INSERT INTO users (id, email, username, password_hash, first_name, last_name,
+                email_verified, verified, enabled, preferred_language, deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000001'::uuid,
+                'admin@diploma.uz', 'admin',
+                '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+                'Super', 'Admin', true, true, true, 'uz', false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO user_roles (user_id, role) VALUES
+                ('00000000-0000-0000-0000-000000000001'::uuid, 'ADMIN');
+        </sql>
+    </changeSet>
+
+    <changeSet id="016-insert-admin-user-h2" author="diploma" dbms="h2">
+        <sql>
+            INSERT INTO users (id, email, username, password_hash, first_name, last_name,
+                email_verified, verified, enabled, preferred_language, deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000001',
+                'admin@diploma.uz', 'admin',
+                '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+                'Super', 'Admin', true, true, true, 'uz', false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO user_roles (user_id, role) VALUES
+                ('00000000-0000-0000-0000-000000000001', 'ADMIN');
+        </sql>
+    </changeSet>
+
+    <!-- ============ DEMO FOUNDER ============ -->
+    <changeSet id="017-insert-demo-founder" author="diploma" dbms="postgresql">
+        <sql>
+            INSERT INTO users (id, email, username, password_hash, first_name, last_name,
+                bio, location, email_verified, verified, enabled, preferred_language,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000002'::uuid,
+                'founder@demo.uz', 'demo_founder',
+                '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+                'Demo', 'Founder',
+                'Startup asoschisi, diplom ishi uchun demo akkaunt',
+                'Toshkent, O''zbekiston',
+                true, true, true, 'uz', false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO user_roles (user_id, role) VALUES
+                ('00000000-0000-0000-0000-000000000002'::uuid, 'FOUNDER');
+        </sql>
+    </changeSet>
+
+    <changeSet id="017-insert-demo-founder-h2" author="diploma" dbms="h2">
+        <sql>
+            INSERT INTO users (id, email, username, password_hash, first_name, last_name,
+                bio, location, email_verified, verified, enabled, preferred_language,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000002',
+                'founder@demo.uz', 'demo_founder',
+                '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+                'Demo', 'Founder',
+                'Startup asoschisi, diplom ishi uchun demo akkaunt',
+                'Toshkent, Ozbekiston',
+                true, true, true, 'uz', false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO user_roles (user_id, role) VALUES
+                ('00000000-0000-0000-0000-000000000002', 'FOUNDER');
+        </sql>
+    </changeSet>
+
+    <!-- ============ DEMO INVESTOR ============ -->
+    <changeSet id="018-insert-demo-investor" author="diploma" dbms="postgresql">
+        <sql>
+            INSERT INTO users (id, email, username, password_hash, first_name, last_name,
+                bio, location, email_verified, verified, enabled, preferred_language,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000003'::uuid,
+                'investor@demo.uz', 'demo_investor',
+                '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+                'Demo', 'Investor',
+                'Venture capital investor, erta bosqichdagi texnologiya startuplariga sarmoya kiritadi',
+                'Toshkent, O''zbekiston',
+                true, true, true, 'uz', false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO user_roles (user_id, role) VALUES
+                ('00000000-0000-0000-0000-000000000003'::uuid, 'INVESTOR');
+        </sql>
+    </changeSet>
+
+    <changeSet id="018-insert-demo-investor-h2" author="diploma" dbms="h2">
+        <sql>
+            INSERT INTO users (id, email, username, password_hash, first_name, last_name,
+                bio, location, email_verified, verified, enabled, preferred_language,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000003',
+                'investor@demo.uz', 'demo_investor',
+                '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+                'Demo', 'Investor',
+                'Venture capital investor, erta bosqichdagi texnologiya startuplariga sarmoya kiritadi',
+                'Toshkent, Ozbekiston',
+                true, true, true, 'uz', false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO user_roles (user_id, role) VALUES
+                ('00000000-0000-0000-0000-000000000003', 'INVESTOR');
+        </sql>
+    </changeSet>
+
+    <!-- ============ DEMO STARTUPS ============ -->
+    <changeSet id="019-insert-demo-startups" author="diploma" dbms="postgresql">
+        <sql>
+            INSERT INTO startups (id, name, slug, tagline, description, industry, stage, status,
+                visibility, location, founded_year, team_size, view_count, health_score,
+                progress_percentage, it_park_resident, founder_id, featured, verified,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000101'::uuid,
+                'EduBot AI', 'edubot-ai',
+                'O''zbek tilidagi birinchi AI-yordamchi o''qituvchi',
+                'EduBot AI - bu o''zbek tilidagi maktab o''quvchilari uchun AI asosidagi shaxsiy tyutor. Matematika, fizika, kimyo fanlarida masalalarni tushuntirib beradi.',
+                'EDTECH', 'MVP', 'IN_PROGRESS', 'PUBLIC',
+                'Toshkent', 2024, 4, 234, 72, 45, true,
+                '00000000-0000-0000-0000-000000000002'::uuid,
+                true, true, false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO startups (id, name, slug, tagline, description, industry, stage, status,
+                visibility, location, founded_year, team_size, view_count, health_score,
+                progress_percentage, total_funding_raised, founder_id, featured, verified,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000102'::uuid,
+                'AgroSmart', 'agrosmart',
+                'O''zbekiston fermerlar uchun aqlli qishloq xo''jaligi platformasi',
+                'IoT sensorlar va AI yordamida fermerlarga paxta, bug''doy, meva ekinlaridan yuqori hosil olishga yordam beradi.',
+                'AGRITECH', 'EARLY_TRACTION', 'IN_PROGRESS', 'PUBLIC',
+                'Samarqand', 2023, 7, 521, 81, 65, 50000,
+                '00000000-0000-0000-0000-000000000002'::uuid,
+                true, true, false, 0, CURRENT_TIMESTAMP
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="019-insert-demo-startups-h2" author="diploma" dbms="h2">
+        <sql>
+            INSERT INTO startups (id, name, slug, tagline, description, industry, stage, status,
+                visibility, location, founded_year, team_size, view_count, health_score,
+                progress_percentage, it_park_resident, founder_id, featured, verified,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000101',
+                'EduBot AI', 'edubot-ai',
+                'Ozbek tilidagi birinchi AI-yordamchi oqituvchi',
+                'EduBot AI - bu ozbek tilidagi maktab oquvchilari uchun AI asosidagi shaxsiy tyutor.',
+                'EDTECH', 'MVP', 'IN_PROGRESS', 'PUBLIC',
+                'Toshkent', 2024, 4, 234, 72, 45, true,
+                '00000000-0000-0000-0000-000000000002',
+                true, true, false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO startups (id, name, slug, tagline, description, industry, stage, status,
+                visibility, location, founded_year, team_size, view_count, health_score,
+                progress_percentage, total_funding_raised, founder_id, featured, verified,
+                deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000102',
+                'AgroSmart', 'agrosmart',
+                'Ozbekiston fermerlar uchun aqlli qishloq xojaligi platformasi',
+                'IoT sensorlar va AI yordamida fermerlarga yuqori hosil olishga yordam beradi.',
+                'AGRITECH', 'EARLY_TRACTION', 'IN_PROGRESS', 'PUBLIC',
+                'Samarqand', 2023, 7, 521, 81, 65, 50000,
+                '00000000-0000-0000-0000-000000000002',
+                true, true, false, 0, CURRENT_TIMESTAMP
+            );
+        </sql>
+    </changeSet>
+
+    <!-- ============ DEMO IDEAS ============ -->
+    <changeSet id="020-insert-demo-ideas" author="diploma" dbms="postgresql">
+        <sql>
+            INSERT INTO ideas (id, title, description, problem_statement, proposed_solution,
+                target_market, industry, type, status, is_anonymous, skills_needed,
+                like_count, view_count, bookmark_count, author_id, deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000201'::uuid,
+                'Restoranlar uchun zaxira-boshqaruv SaaS',
+                'Restoranlar uchun oziq-ovqat zaxirasini kuzatish va isrofni kamaytiradigan AI-platforma. Har oy restoran 20-30% mahsulotni tashlab yuboradi - biz buni 5% gacha tushiramiz.',
+                'Restoranlar ingredient isrofidan millionlab so''m yo''qotadi',
+                'AI orqali talabni bashorat qilish, avtomatik buyurtma qilish',
+                'O''zbekistondagi 5000+ restoran',
+                'FOODTECH', 'LOOKING_FOR_COFOUNDER', 'OPEN', false,
+                'Backend developer (Java/Python), Mobile developer',
+                23, 156, 0,
+                '00000000-0000-0000-0000-000000000002'::uuid,
+                false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO ideas (id, title, description, problem_statement, proposed_solution,
+                industry, type, status, is_anonymous, like_count, view_count, bookmark_count,
+                author_id, deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000202'::uuid,
+                'Shifokorlar uchun telemeditsina platformasi',
+                'Tuman va qishloq bemorlari Toshkentdagi yaxshi shifokorlar bilan masofadan maslahatlasha oladigan platforma',
+                'Tumanlarda malakali shifokorlar yetishmaydi',
+                'Video konsultatsiya + retsept + doriga yo''naltirish',
+                'HEALTHTECH', 'PUBLIC', 'OPEN', false,
+                47, 312, 0,
+                '00000000-0000-0000-0000-000000000002'::uuid,
+                false, 0, CURRENT_TIMESTAMP
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="020-insert-demo-ideas-h2" author="diploma" dbms="h2">
+        <sql>
+            INSERT INTO ideas (id, title, description, problem_statement, proposed_solution,
+                target_market, industry, type, status, is_anonymous, skills_needed,
+                like_count, view_count, bookmark_count, author_id, deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000201',
+                'Restoranlar uchun zaxira-boshqaruv SaaS',
+                'AI asosidagi zaxira boshqaruvi platformasi.',
+                'Restoranlar ingredient isrofidan yoqotadi',
+                'AI orqali talabni bashorat qilish',
+                'Ozbekistondagi 5000+ restoran',
+                'FOODTECH', 'LOOKING_FOR_COFOUNDER', 'OPEN', false,
+                'Backend developer, Mobile developer',
+                23, 156, 0,
+                '00000000-0000-0000-0000-000000000002',
+                false, 0, CURRENT_TIMESTAMP
+            );
+
+            INSERT INTO ideas (id, title, description, problem_statement, proposed_solution,
+                industry, type, status, is_anonymous, like_count, view_count, bookmark_count,
+                author_id, deleted, version, created_at)
+            VALUES (
+                '00000000-0000-0000-0000-000000000202',
+                'Shifokorlar uchun telemeditsina platformasi',
+                'Masofadan tibbiy konsultatsiya platformasi',
+                'Tumanlarda malakali shifokorlar yetishmaydi',
+                'Video konsultatsiya va retsept',
+                'HEALTHTECH', 'PUBLIC', 'OPEN', false,
+                47, 312, 0,
+                '00000000-0000-0000-0000-000000000002',
+                false, 0, CURRENT_TIMESTAMP
+            );
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:startup_platform;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+# Custom application properties - dev profil uchun
+app:
+  jwt:
+    secret: bXlTZWNyZXRLZXlGb3JTdGFydHVwUGxhdGZvcm1EaXBsb21Qcm9qZWN0MjAyNQ==
+    access-token-expiration-ms: 3600000      # 1 soat
+    refresh-token-expiration-ms: 604800000   # 7 kun
+    issuer: startup-platform
+
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:5173
+      - http://localhost:8080
+
+  file-storage:
+    base-path: ./uploads
+    allowed-image-types: image/jpeg,image/png,image/webp
+    allowed-document-types: application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation
+
+logging:
+  level:
+    com.diploma.startupplatform: DEBUG
+    org.springframework.security: DEBUG
